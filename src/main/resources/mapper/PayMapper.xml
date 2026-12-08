@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sunghyun.portfolio.pay.PayMapper">
+
+    <insert id="insert">
+        INSERT INTO pay (pay_writer, pay_title, pay_content)
+        VALUES (#{payWriter}, #{payTitle}, #{payContent})
+    </insert>
+
+    <select id="findWaiting" resultType="com.sunghyun.portfolio.pay.Pay">
+        SELECT * FROM pay WHERE pay_status = 'WAIT' ORDER BY pay_code DESC
+    </select>
+
+    <select id="findDone" resultType="com.sunghyun.portfolio.pay.Pay">
+        SELECT * FROM pay WHERE pay_status != 'WAIT' ORDER BY processed_at DESC
+    </select>
+
+    <select id="findById" resultType="com.sunghyun.portfolio.pay.Pay">
+        SELECT * FROM pay WHERE pay_code = #{payCode}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE pay
+        SET pay_status = #{status}, pay_admin = #{admin}, processed_at = NOW()
+        WHERE pay_code = #{payCode} AND pay_status = 'WAIT'
+    </update>
+</mapper>

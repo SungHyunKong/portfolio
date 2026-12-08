@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>결재 작성</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="wrap">
+    <h1>결재 작성</h1>
+    <form method="post" action="/pay/write">
+        <label>제목</label><input name="payTitle" required>
+        <label>내용</label><textarea name="payContent" rows="8"></textarea>
+        <div class="actions">
+            <button class="btn" type="submit">결재 요청</button>
+            <a class="btn gray" href="/pay">취소</a>
+        </div>
+    </form>
+</div></body>
+</html>

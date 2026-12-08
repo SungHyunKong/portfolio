@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>전자결재</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="wrap">
+    <div class="top">
+        <h1>전자결재</h1>
+        <div class="role">
+            <b th:text="${loginUser.memberName}"></b>님
+            (<span th:text="${loginUser.admin} ? '관리자' : '사원'"></span>)
+            <a href="/logout">로그아웃</a>
+        </div>
+    </div>
+    <a class="btn" href="/pay/write">+ 결재 작성</a>
+
+    <h2>대기 중인 결재</h2>
+    <table>
+        <tr><th>번호</th><th>제목</th><th>작성자</th><th>작성일</th><th>상태</th></tr>
+        <tr th:each="p : ${waiting}">
+            <td th:text="${p.payCode}"></td>
+            <td><a th:href="@{/pay/{c}(c=${p.payCode}, role=${role})}" th:text="${p.payTitle}"></a></td>
+            <td th:text="${p.payWriter}"></td>
+            <td th:text="${#temporals.format(p.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td><span class="badge WAIT">대기</span></td>
+        </tr>
+    </table>
+    <p class="empty" th:if="${#lists.isEmpty(waiting)}">대기 중인 결재가 없습니다.</p>
+
+    <h2>완료된 결재</h2>
+    <table>
+        <tr><th>번호</th><th>제목</th><th>작성자</th><th>처리자</th><th>처리일</th><th>결과</th></tr>
+        <tr th:each="p : ${done}">
+            <td th:text="${p.payCode}"></td>
+            <td><a th:href="@{/pay/{c}(c=${p.payCode})}" th:text="${p.payTitle}"></a></td>
+            <td th:text="${p.payWriter}"></td>
+            <td th:text="${p.payAdmin}"></td>
+            <td th:text="${#temporals.format(p.processedAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td><span class="badge" th:classappend="${p.payStatus}"
+                      th:text="${p.payStatus == 'APPROVED'} ? '승인' : '반려'"></span></td>
+        </tr>
+    </table>
+    <p class="empty" th:if="${#lists.isEmpty(done)}">완료된 결재가 없습니다.</p>
+</div></body>
+</html>

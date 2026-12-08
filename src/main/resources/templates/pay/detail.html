@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>결재 상세</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="wrap">
+    <h1 th:text="${pay.payTitle}"></h1>
+    <span class="badge" th:classappend="${pay.payStatus}"
+          th:text="${pay.payStatus == 'WAIT'} ? '대기' : (${pay.payStatus == 'APPROVED'} ? '승인' : '반려')"></span>
+    <table style="margin-top:20px">
+        <tr><th style="width:120px">작성자</th><td th:text="${pay.payWriter}"></td></tr>
+        <tr><th>작성일</th><td th:text="${#temporals.format(pay.createdAt, 'yyyy-MM-dd HH:mm')}"></td></tr>
+        <tr><th>내용</th><td th:text="${pay.payContent}" style="white-space:pre-wrap"></td></tr>
+        <tr th:if="${pay.payStatus != 'WAIT'}"><th>처리자</th><td th:text="${pay.payAdmin}"></td></tr>
+        <tr th:if="${pay.payStatus != 'WAIT'}"><th>처리일</th>
+            <td th:text="${#temporals.format(pay.processedAt, 'yyyy-MM-dd HH:mm')}"></td></tr>
+    </table>
+
+    <div class="actions">
+        <th:block th:if="${loginUser.admin and pay.payStatus == 'WAIT'}">
+            <form method="post" th:action="@{/pay/{c}/approve(c=${pay.payCode})}"><button class="btn green">승인</button></form>
+            <form method="post" th:action="@{/pay/{c}/reject(c=${pay.payCode})}"><button class="btn red">반려</button></form>
+        </th:block>
+        <a class="btn gray" href="/pay">목록으로</a>
+    </div>
+</div></body>
+</html>
